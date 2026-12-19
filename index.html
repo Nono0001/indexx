@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday! (Denim Miniweb)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;600&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --denim-dark: #0f2247;
+            --denim-mid: #1c3b6e;
+            --beige: #efe8d8;
+            --beige-card: #f7f2e7;
+            --ink-blue: #0f2247;
+            --ink-soft: #2a4678;
+            --glow-beige: rgba(239, 232, 216, 0.72);
+            --glow-blue: rgba(110, 162, 255, 0.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--denim-dark);
+            color: var(--beige);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Tema Denim Seragam + Animasi Background */
+        .denim-bg {
+            background-color: var(--denim-mid);
+            background-image:
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 3px),
+                repeating-linear-gradient(-45deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 3px),
+                radial-gradient(circle at 50% 25%, #2a518f 0%, #0d1d3b 100%);
+            background-size: 100% 100%, 100% 100%, 180% 180%;
+            animation: denimShift 14s ease-in-out infinite alternate;
+            color: var(--beige);
+        }
+
+        @keyframes denimShift {
+            0% { background-position: 0 0, 0 0, 20% 15%; }
+            100% { background-position: 0 0, 0 0, 80% 75%; }
+        }
+
+        /* Tema Beige + Dark Blue + Animasi Background */
+        .beige-bg {
+            background-color: var(--beige);
+            background-image: radial-gradient(circle at 50% 20%, #faf6ed 0%, #e5dcc8 100%);
+            background-size: 170% 170%;
+            animation: beigeShift 12s ease-in-out infinite alternate;
+            color: var(--ink-blue);
+        }
+
+        @keyframes beigeShift {
+            0% { background-position: 15% 10%; }
+            100% { background-position: 85% 80%; }
+        }
+
+        /* Lapisan Animasi Background (Sparkles / Dust) */
+        .ambient-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .dust {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(239, 232, 216, 0.7);
+            box-shadow: 0 0 10px var(--glow-beige);
+            animation: dustFloat linear infinite;
+        }
+
+        .beige-bg .dust {
+            background: rgba(15, 34, 71, 0.25);
+            box-shadow: 0 0 8px rgba(42, 70, 120, 0.35);
+        }
+
+        @keyframes dustFloat {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            20% { opacity: 0.85; }
+            80% { opacity: 0.75; }
+            100% { transform: translateY(-10vh) scale(1.25); opacity: 0; }
+        }
+
+        /* Floating Music Toggle Button */
+        .music-btn {
+            position: fixed;
+            top: 46px;
+            right: 16px;
+            z-index: 999;
+            background: rgba(15, 34, 71, 0.82);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(239, 232, 216, 0.75);
+            color: var(--beige);
+            padding: 8px 14px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 0 16px var(--glow-blue), 0 6px 18px rgba(0,0,0,0.35);
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .music-btn:active { transform: scale(0.94); }
+
+        .music-btn.muted {
+            opacity: 0.72;
+            border-color: rgba(239, 232, 216, 0.45);
+        }
+
+        /* Page & Entrance Animations */
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100%;
+            padding: 34px 22px;
+            text-align: center;
+            position: relative;
+        }
+
+        .page > *:not(.ambient-bg) {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page.active {
+            display: flex;
+            animation: pageEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(24px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .enter-item {
+            opacity: 0;
+            transform: translateY(18px) scale(0.96);
+        }
+
+        .page.active .enter-item {
+            animation: itemPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: var(--d, 0s);
+        }
+
+        @keyframes itemPop {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Navigation Buttons + Glow Outline */
+        .nav-bar {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            z-index: 20;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1.5px solid rgba(239, 232, 216, 0.85);
+            background: rgba(15, 34, 71, 0.35);
+            color: var(--beige);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 12px rgba(239, 232, 216, 0.35), inset 0 0 8px rgba(239, 232, 216, 0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:active { transform: scale(0.95); }
+
+        .btn-primary {
+            background: var(--beige);
+            color: var(--ink-blue);
+            border-color: var(--beige);
+            font-weight: 600;
+            box-shadow: 0 0 18px var(--glow-beige);
+        }
+
+        .beige-bg .btn {
+            color: var(--ink-blue);
+            border-color: var(--ink-blue);
+            background: rgba(15, 34, 71, 0.08);
+            box-shadow: 0 0 12px rgba(15, 34, 71, 0.28);
+        }
+
+        .beige-bg .btn-primary {
+            background: var(--ink-blue);
+            color: var(--beige);
+            border-color: var(--ink-blue);
+            box-shadow: 0 0 16px rgba(15, 34, 71, 0.45);
+        }
+
+        /* ================= PAGE 1: VINYL PLAYER ================= */
+        .play-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            color: var(--beige);
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 18px var(--glow-beige);
+        }
+
+        .vinyl-container {
+            position: relative;
+            width: 230px;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: repeating-radial-gradient(circle, #141e33 0px, #141e33 3px, #253b66 4px, #141e33 5px);
+            border: 2px solid rgba(239, 232, 216, 0.65);
+            box-shadow: 0 0 26px var(--glow-blue), 0 14px 35px rgba(0,0,0,0.6), 0 0 0 8px rgba(239, 232, 216, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vinyl.spinning { animation: spin 4s linear infinite; }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl-label {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: var(--beige);
+            border: 2px solid rgba(255,255,255,0.85);
+            box-shadow: 0 0 16px var(--glow-beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-blue);
+            font-size: 1.8rem;
+            padding-left: 5px;
+        }
+
+        .tonearm {
+            position: absolute;
+            top: 25px;
+            right: -10px;
+            width: 85px;
+            height: 8px;
+            background: var(--beige);
+            border-radius: 4px;
+            transform: rotate(-35deg);
+            transform-origin: right center;
+            box-shadow: 0 0 12px var(--glow-beige);
+            transition: transform 0.6s ease;
+        }
+
+        .tonearm.playing { transform: rotate(-18deg); }
+
+        /* ================= PAGE 2: CENTERED CARD ================= */
+        .stitched-ribbon {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 34px;
+            background: #0a162e;
+            background-image:
+                repeating-linear-gradient(90deg, rgba(239,232,216,0.9) 0px, rgba(239,232,216,0.9) 10px, transparent 10px, transparent 18px),
+                repeating-linear-gradient(90deg, rgba(239,232,216,0.9) 0px, rgba(239,232,216,0.9) 10px, transparent 10px, transparent 18px);
+            background-size: 100% 3px;
+            background-position: 0 5px, 0 calc(100% - 5px);
+            background-repeat: no-repeat;
+            box-shadow: 0 0 16px rgba(239,232,216,0.35), 0 4px 14px rgba(0,0,0,0.4);
+        }
+
+        .center-card {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            padding: 46px 26px 40px;
+            margin: 18px auto 0;
+            border-radius: 22px;
+            border: 1.5px solid rgba(239, 232, 216, 0.55);
+            box-shadow: 0 0 24px rgba(239, 232, 216, 0.25), inset 0 0 18px rgba(239, 232, 216, 0.08);
+            background: rgba(45, 72, 118, 0.58);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .card-birds {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 72px;
+            height: auto;
+            filter: drop-shadow(0 0 8px var(--glow-beige));
+            pointer-events: none;
+        }
+
+        .card-happy {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            line-height: 1.05;
+            color: var(--beige);
+            text-shadow: 0 0 16px var(--glow-beige), 2px 4px 12px rgba(0,0,0,0.35);
+            margin-top: 8px;
+        }
+
+        .card-sub {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            color: #dce5f7;
+            margin: 8px 0 6px;
+        }
+
+        .card-birthday {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.3rem;
+            line-height: 1.05;
+            color: var(--beige);
+            text-shadow: 0 0 16px var(--glow-beige), 2px 4px 12px rgba(0,0,0,0.35);
+            margin-bottom: 18px;
+        }
+
+        .card-flower {
+            width: 62px;
+            height: auto;
+            filter: drop-shadow(0 0 10px var(--glow-beige)) drop-shadow(0 4px 10px rgba(0,0,0,0.4));
+            pointer-events: none;
+        }
+
+        /* ================= PAGE 3: BEIGE CARD & CONFETTI ================= */
+        .confetti-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 14px;
+            top: -20px;
+            opacity: 0.85;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .cream-frame {
+            position: relative;
+            width: 240px;
+            background: var(--ink-blue);
+            padding: 10px;
+            border-radius: 6px;
+            border: 2px solid rgba(15, 34, 71, 0.85);
+            box-shadow: 0 0 24px rgba(15, 34, 71, 0.45), 0 14px 28px rgba(15, 34, 71, 0.25);
+            margin-bottom: 24px;
+        }
+
+        .cream-frame img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            border-radius: 3px;
+        }
+
+        .frame-badge-top { position: absolute; top: -18px; left: -18px; font-size: 2.2rem; filter: drop-shadow(0 0 8px #fff); }
+        .frame-badge-bot { position: absolute; bottom: -18px; right: -18px; font-size: 2.2rem; filter: drop-shadow(0 0 8px #fff); }
+
+        .typewriter-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.85rem;
+            color: var(--ink-blue);
+            min-height: 75px;
+            line-height: 1.3;
+            max-width: 320px;
+            text-shadow: 0 0 12px rgba(255,255,255,0.85);
+        }
+
+        /* ================= PAGE 4: ANIMATED CALENDAR CONCEPT ================= */
+        .calendar-stage {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            perspective: 900px;
+            margin: 10px auto 0;
+        }
+
+        .calendar-card {
+            position: relative;
+            background: var(--beige-card);
+            color: var(--ink-blue);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(239, 232, 216, 0.95);
+            box-shadow:
+                0 0 32px rgba(239, 232, 216, 0.45),
+                0 22px 45px rgba(0, 0, 0, 0.55);
+            transform-style: preserve-3d;
+            animation: calFloat 5.5s ease-in-out infinite;
+        }
+
+        .page.active .calendar-card {
+            animation: calFlipIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards, calFloat 5.5s ease-in-out 0.85s infinite;
+        }
+
+        @keyframes calFlipIn {
+            0% { opacity: 0; transform: rotateX(-38deg) translateY(26px) scale(0.94); }
+            100% { opacity: 1; transform: rotateX(0deg) translateY(0) scale(1); }
+        }
+
+        @keyframes calFloat {
+            0%, 100% { transform: rotateX(2deg) rotateY(-2deg) translateY(0px); }
+            50% { transform: rotateX(-2deg) rotateY(2deg) translateY(-6px); }
+        }
+
+        .calendar-card::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -130%;
+            width: 65%;
+            height: 180%;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.48) 50%, transparent 80%);
+            transform: skewX(-18deg);
+            animation: calShimmer 4.8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes calShimmer {
+            0% { left: -130%; }
+            55%, 100% { left: 165%; }
+        }
+
+        .cal-header {
+            position: relative;
+            background: linear-gradient(135deg, #0d1d3b 0%, #244a85 100%);
+            color: var(--beige);
+            padding: 22px 18px 16px;
+            border-bottom: 2px dashed rgba(239, 232, 216, 0.45);
+        }
+
+        .cal-rings {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            padding: 0 16px;
+            pointer-events: none;
+        }
+
+        .cal-ring {
+            width: 12px;
+            height: 22px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffffff 0%, #b8c7e0 55%, #0f2247 100%);
+            border: 1.5px solid var(--beige);
+            box-shadow: 0 0 10px var(--glow-beige), 0 4px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .cal-month {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 14px var(--glow-beige);
+        }
+
+        .cal-year {
+            font-family: 'Special Elite', cursive;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .cal-weekdays,
+        .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            padding: 12px 14px 4px;
+        }
+
+        .cal-weekdays span {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cal-days {
+            padding: 6px 14px 16px;
+        }
+
+        .cal-day {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 10px;
+            color: var(--ink-blue);
+            opacity: 0.78;
+        }
+
+        .cal-day.empty {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cal-day.highlight {
+            opacity: 1;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--beige);
+            background: radial-gradient(circle at 35% 30%, #2d5aa8, #0f2247);
+            border: 2px solid var(--ink-blue);
+            box-shadow: 0 0 0 3px rgba(15, 34, 71, 0.2), 0 0 22px rgba(36, 74, 133, 0.85);
+            animation: datePulse 1.8s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .cal-day.highlight::before {
+            content: '✦';
+            position: absolute;
+            top: -9px;
+            right: -6px;
+            font-size: 0.78rem;
+            color: #0f2247;
+            text-shadow: 0 0 8px #fff;
+            animation: sparkleSpin 2.6s linear infinite;
+        }
+
+        @keyframes datePulse {
+            0%, 100% { transform: scale(1.06); box-shadow: 0 0 0 3px rgba(15, 34, 71, 0.22), 0 0 18px rgba(36, 74, 133, 0.75); }
+            50% { transform: scale(1.18); box-shadow: 0 0 0 6px rgba(15, 34, 71, 0.12), 0 0 30px rgba(42, 81, 143, 1); }
+        }
+
+        @keyframes sparkleSpin {
+            0%, 100% { transform: scale(0.9) rotate(0deg); opacity: 0.85; }
+            50% { transform: scale(1.25) rotate(25deg); opacity: 1; }
+        }
+
+        .cal-footer {
+            background: rgba(15, 34, 71, 0.08);
+            padding: 12px 16px 16px;
+            border-top: 1px solid rgba(15, 34, 71, 0.14);
+        }
+
+        .cal-highlight-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--ink-blue);
+            color: var(--beige);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-family: 'Special Elite', cursive;
+            font-size: 0.86rem;
+            letter-spacing: 1px;
+            box-shadow: 0 0 16px rgba(15, 34, 71, 0.4);
+        }
+
+        .cal-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.55rem;
+            color: var(--ink-blue);
+            margin-top: 6px;
+        }
+
+        /* ================= PAGE 5: DENIM TORN LETTER ================= */
+        .torn-wrap {
+            position: relative;
+            filter: drop-shadow(0 0 18px rgba(239, 232, 216, 0.55));
+        }
+
+        .torn-paper {
+            position: relative;
+            background: var(--beige-card);
+            color: var(--ink-blue);
+            width: 100%;
+            max-width: 340px;
+            padding: 38px 24px 30px;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            line-height: 1.45;
+            text-align: center;
+            clip-path: polygon(
+                0% 2%, 5% 0%, 15% 2%, 28% 0%, 42% 2%, 58% 0%, 73% 2%, 88% 0%, 98% 2%, 100% 6%,
+                99% 25%, 100% 48%, 99% 72%, 100% 96%, 96% 100%, 80% 98%, 62% 100%, 45% 98%,
+                25% 100%, 10% 98%, 2% 100%, 0% 95%, 1% 70%, 0% 45%, 1% 20%
+            );
+        }
+
+        .binder-clip { position: absolute; top: -18px; left: 24px; font-size: 2.3rem; transform: rotate(-18deg); z-index: 5; filter: drop-shadow(0 0 8px var(--glow-beige)); }
+        .paper-rose { position: absolute; bottom: 8px; right: 12px; font-size: 1.8rem; opacity: 0.75; }
+
+        /* ================= PAGE 6: 4-PHOTO POLAROID & LOCKET COLLAGE ================= */
+        .memory-board {
+            position: relative;
+            width: 100%;
+            max-width: 372px;
+            height: 455px;
+            margin: 6px auto 0;
+        }
+
+        .polaroid-card {
+            position: absolute;
+            background: var(--beige-card);
+            padding: 8px 8px 28px 8px;
+            border: 1.5px solid rgba(239, 232, 216, 0.92);
+            box-shadow: 0 0 20px rgba(239, 232, 216, 0.35), 0 12px 24px rgba(0,0,0,0.48);
+            border-radius: 3px;
+            transition: transform 0.25s ease;
+        }
+
+        .polaroid-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .polaroid-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            color: var(--ink-blue);
+            line-height: 1.1;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .photo-1 {
+            top: 8px;
+            left: 4px;
+            width: 176px;
+            height: 238px;
+            transform: rotate(-6deg);
+            z-index: 3;
+        }
+
+        .photo-1 .img-wrap { height: 184px; }
+
+        .heart-locket {
+            position: absolute;
+            top: 14px;
+            right: 4px;
+            width: 146px;
+            height: 146px;
+            background: var(--beige);
+            padding: 6px;
+            filter: drop-shadow(0 0 16px var(--glow-beige));
+            clip-path: path('M73,132 C73,132 10,93 10,48 C10,23 29,9 49,9 C61,9 70,17 73,24 C76,17 85,9 97,9 C117,9 136,23 136,48 C136,93 73,132 73,132 Z');
+            transform: rotate(5deg);
+            z-index: 4;
+        }
+
+        .heart-locket img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: path('M67,120 C67,120 7,83 7,44 C7,22 25,8 44,8 C56,8 64,16 67,22 C70,16 78,8 90,8 C109,8 127,22 127,44 C127,83 67,120 67,120 Z');
+        }
+
+        .photo-3 {
+            top: 176px;
+            right: 6px;
+            width: 158px;
+            height: 178px;
+            transform: rotate(6deg);
+            z-index: 3;
+        }
+
+        .photo-3 .img-wrap { height: 124px; }
+
+        .photo-4 {
+            bottom: 8px;
+            left: 14px;
+            width: 212px;
+            height: 176px;
+            transform: rotate(-3deg);
+            z-index: 5;
+        }
+
+        .photo-4 .img-wrap { height: 122px; }
+
+        .tape-strip {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 56px;
+            height: 18px;
+            background: rgba(239, 232, 216, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+            z-index: 6;
+        }
+
+        .wax-seal-red {
+            position: absolute;
+            top: 158px;
+            left: 43%;
+            width: 46px;
+            height: 46px;
+            background: radial-gradient(circle at 30% 30%, #2b549c, #0f2247);
+            border: 2px solid var(--beige);
+            border-radius: 50%;
+            box-shadow: 0 0 16px var(--glow-beige);
+            z-index: 7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .padlock-deco {
+            position: absolute;
+            bottom: 26px;
+            right: 26px;
+            font-size: 2.2rem;
+            z-index: 7;
+            filter: drop-shadow(0 0 10px var(--glow-beige));
+            transform: rotate(8deg);
+        }
+
+        /* ================= PAGE 7: PORTRAIT VIDEO (9:16) ================= */
+        .video-heading {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: var(--beige);
+            text-shadow: 0 0 14px var(--glow-beige);
+        }
+
+        .portrait-video-box {
+            position: relative;
+            width: 260px;
+            aspect-ratio: 9 / 16;
+            background: #09152c;
+            border: 8px solid var(--beige);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 0 28px var(--glow-beige), 0 18px 40px rgba(0,0,0,0.65);
+        }
+
+        .portrait-video-box video { width: 100%; height: 100%; object-fit: cover; }
+
+        .cam-rec {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(15, 34, 71, 0.8);
+            border: 1px solid rgba(239, 232, 216, 0.6);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Special Elite', cursive;
+            font-size: 0.7rem;
+            color: var(--beige);
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px var(--glow-blue);
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="sampai jadi debu.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn muted" id="musicToggle" onclick="toggleMusic()">
+        <span id="musicIcon">🔇</span>
+        <span id="musicText">Sound Off</span>
+    </button>
+
+    <div class="app">
+
+        <!-- PAGE 1 -->
+        <section id="page1" class="page denim-bg active">
+            <div class="ambient-bg"></div>
+            <h1 class="play-title enter-item" style="--d: 0.05s;">Click Play!</h1>
+            <div class="vinyl-container enter-item" style="--d: 0.2s;" onclick="startExperience()">
+                <div class="vinyl" id="vinylDisc">
+                    <div class="vinyl-label">▶</div>
+                </div>
+                <div class="tonearm" id="toneArm"></div>
+            </div>
+            <p class="enter-item" style="--d: 0.35s; margin-top: 35px; font-size: 0.8rem; opacity: 0.85;">Tap the record to begin ✨</p>
+        </section>
+
+        <!-- PAGE 2: CENTERED CARD -->
+        <section id="page2" class="page denim-bg">
+            <div class="ambient-bg"></div>
+            <div class="stitched-ribbon"></div>
+
+            <div class="center-card enter-item" style="--d: 0.1s;">
+                <img src="birds.png" alt="Birds" class="card-birds enter-item" style="--d: 0.22s;">
+                <div class="card-happy enter-item" style="--d: 0.26s;">Happy</div>
+                <div class="card-sub enter-item" style="--d: 0.34s;">a special day for you</div>
+                <div class="card-birthday enter-item" style="--d: 0.42s;">Birthday!</div>
+                <img src="whiteflower.png" alt="White Flower" class="card-flower enter-item" style="--d: 0.5s;">
+            </div>
+
+            <div class="nav-bar enter-item" style="--d: 0.6s;">
+                <button class="btn" onclick="goToPage('page1')">← Back</button>
+                <button class="btn btn-primary" onclick="goToPage('page3')">Next →</button>
+            </div>
+        </section>
+
+        <!-- PAGE 3 -->
+        <section id="page3" class="page beige-bg">
+            <div class="ambient-bg"></div>
+            <div class="confetti-layer" id="confettiBox"></div>
+            <div class="cream-frame enter-item" style="--d: 0.12s;">
+                <div class="frame-badge-top">💐</div>
+                <img src="umar.jpg" alt="Birthday Photo">
+                <div class="frame-badge-bot">🎂</div>
+            </div>
+            <div class="typewriter-text enter-item" style="--d: 0.3s;" id="typewriterTarget"></div>
+            <div class="nav-bar enter-item" style="--d: 0.45s;">
+                <button class="btn" onclick="goToPage('page2')">← Back</button>
+                <button class="btn btn-primary" onclick="goToPage('page4')">Next →</button>
+            </div>
+        </section>
+
+        <!-- PAGE 4: CALENDAR CONCEPT (21 DECEMBER 2005) -->
+        <section id="page4" class="page denim-bg">
+            <div class="ambient-bg"></div>
+            <div class="calendar-stage">
+                <div class="calendar-card">
+                    <div class="cal-rings">
+                        <span class="cal-ring"></span>
+                        <span class="cal-ring"></span>
+                        <span class="cal-ring"></span>
+                        <span class="cal-ring"></span>
+                    </div>
+                    <div class="cal-header">
+                        <div class="cal-month">December</div>
+                        <div class="cal-year">2005</div>
+                    </div>
+                    <div class="cal-weekdays">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+                    <div class="cal-days" id="dec2005Grid"></div>
+                    <div class="cal-footer">
+                        <div class="cal-highlight-badge">🎂 21 DECEMBER 2005</div>
+                        <div class="cal-caption">The day the story began</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-bar enter-item" style="--d: 0.55s;">
+                <button class="btn" onclick="goToPage('page3')">← Back</button>
+                <button class="btn btn-primary" onclick="goToPage('page5')">Next →</button>
+            </div>
+        </section>
+
+        <!-- PAGE 5 -->
+        <section id="page5" class="page denim-bg">
+            <div class="ambient-bg"></div>
+            <div class="torn-wrap enter-item" style="--d: 0.15s;">
+                <div class="binder-clip">📎</div>
+                <div class="torn-paper">
+                    Selamat hari jadi awak yang ke-21 tahun, selama kita kenal nk dekat 4 tahun ni, saya nk cakap yang saya sangat bersyukur sbb kenal awak. Saya tk pernah terfikir akan disayangi dan dimanjakan oleh awak sebergini. Awak adalah orang pertama yang membuatkan diri saya takut kehilangan seseorang. Awak juga tk pernah berkira dengan saya, tk kiralah sama ada kasih sayang ataupun wang tunai. Awak antara anugerah terindah dalam hidup saya. Walaupun ada perkara yang tidak disangka akan terjadi, awak akan selalu pandang pada saya semula. Terima kasih Ahmad Umarul Iman sbb sayang saya sepenuh jiwa awak. By amanina fatini.
+                    <div class="paper-rose">💙</div>
+                </div>
+            </div>
+            <div class="nav-bar enter-item" style="--d: 0.4s;">
+                <button class="btn" onclick="goToPage('page4')">← Back</button>
+                <button class="btn btn-primary" onclick="goToPage('page6')">Next →</button>
+            </div>
+        </section>
+
+        <!-- PAGE 6: 4 PHOTOS COLLAGE -->
+        <section id="page6" class="page denim-bg">
+            <div class="ambient-bg"></div>
+            <h2 class="enter-item" style="--d: 0.08s; font-family:'Playfair Display', serif; font-size:1.55rem; margin-bottom:8px; color:var(--beige);">Sweet Memories</h2>
+            <div class="memory-board">
+                <div class="polaroid-card photo-1 enter-item" style="--d: 0.16s;">
+                    <span class="tape-strip"></span>
+                    <div class="img-wrap"><img src="am1.jpg" alt="Memory 1"></div>
+                    <div class="polaroid-caption">us</div>
+                </div>
+
+                <div class="heart-locket enter-item" style="--d: 0.24s;">
+                    <img src="am2.jpg" alt="Memory 2">
+                </div>
+
+                <div class="wax-seal-red enter-item" style="--d: 0.32s;">💙</div>
+
+                <div class="polaroid-card photo-3 enter-item" style="--d: 0.38s;">
+                    <div class="img-wrap"><img src="am3.jpg" alt="Memory 3"></div>
+                    <div class="polaroid-caption">favorite laugh</div>
+                </div>
+
+                <div class="polaroid-card photo-4 enter-item" style="--d: 0.46s;">
+                    <span class="tape-strip"></span>
+                    <div class="img-wrap"><img src="am4.jpg" alt="Memory 4"></div>
+                    <div class="polaroid-caption">always my #1</div>
+                </div>
+
+                <div class="padlock-deco enter-item" style="--d: 0.54s;">🔒</div>
+            </div>
+            <div class="nav-bar enter-item" style="--d: 0.6s;">
+                <button class="btn" onclick="goToPage('page5')">← Back</button>
+                <button class="btn btn-primary" onclick="goToPage('page7')">Next →</button>
+            </div>
+        </section>
+
+        <!-- PAGE 7 -->
+        <section id="page7" class="page denim-bg">
+            <div class="ambient-bg"></div>
+            <div class="video-heading enter-item" style="--d: 0.1s;">FOR YOU • 9:16</div>
+            <div class="portrait-video-box enter-item" style="--d: 0.22s;">
+                <div class="cam-rec">● REC</div>
+                <video id="bdayVideo" controls playsinline preload="metadata">
+                    <source src="birthday.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="nav-bar enter-item" style="--d: 0.38s;">
+                <button class="btn" onclick="goToPage('page6')">← Back</button>
+                <button class="btn btn-primary" onclick="goToPage('page1')">Replay ↺</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicToggle');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicText = document.getElementById('musicText');
+        let isPlayingMusic = false;
+
+        function updateMusicUI() {
+            if (isPlayingMusic) {
+                musicBtn.classList.remove('muted');
+                musicIcon.textContent = '🔊';
+                musicText.textContent = 'Sound On';
+            } else {
+                musicBtn.classList.add('muted');
+                musicIcon.textContent = '🔇';
+                musicText.textContent = 'Sound Off';
+            }
+        }
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play().then(() => {
+                    isPlayingMusic = true;
+                    updateMusicUI();
+                }).catch(() => {});
+            } else {
+                bgMusic.pause();
+                isPlayingMusic = false;
+                updateMusicUI();
+            }
+        }
+
+        function startExperience() {
+            const vinyl = document.getElementById('vinylDisc');
+            const arm = document.getElementById('toneArm');
+            vinyl.classList.add('spinning');
+            arm.classList.add('playing');
+            bgMusic.play().then(() => {
+                isPlayingMusic = true;
+                updateMusicUI();
+            }).catch(() => {});
+            setTimeout(() => goToPage('page2'), 650);
+        }
+
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+
+            const video = document.getElementById('bdayVideo');
+            if (pageId !== 'page7' && video) video.pause();
+
+            if (pageId === 'page3') startTypewriter();
+        }
+
+        const msg = "Happy Birthday Ahmad Umarul semoga dipanjangkan umur dan dimurahkan rezeki selalu. Saya disini akan sentiasa menemani awak dalam setiap halangan. Sayang selalu kekasihku 💙";
+        let typeTimer = null;
+        function startTypewriter() {
+            const el = document.getElementById('typewriterTarget');
+            if (!el) return;
+            clearInterval(typeTimer);
+            el.textContent = '';
+            let i = 0;
+            typeTimer = setInterval(() => {
+                el.textContent += msg.charAt(i);
+                i++;
+                if (i >= msg.length) clearInterval(typeTimer);
+            }, 45);
+        }
+
+        function buildDec2005Calendar() {
+            const grid = document.getElementById('dec2005Grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            for (let i = 0; i < 4; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'cal-day empty';
+                grid.appendChild(empty);
+            }
+            for (let day = 1; day <= 31; day++) {
+                const cell = document.createElement('div');
+                cell.className = 'cal-day' + (day === 21 ? ' highlight' : '');
+                cell.textContent = day;
+                grid.appendChild(cell);
+            }
+        }
+
+        function buildConfetti() {
+            const box = document.getElementById('confettiBox');
+            if (!box) return;
+            const colors = ['#0f2247', '#2a518f', '#d4af37', '#8aa9dc', '#ffffff'];
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[i % colors.length];
+                piece.style.animationDuration = (4 + Math.random() * 4) + 's';
+                piece.style.animationDelay = (Math.random() * 4) + 's';
+                box.appendChild(piece);
+            }
+        }
+
+        function buildAmbientDust() {
+            document.querySelectorAll('.ambient-bg').forEach(layer => {
+                for (let i = 0; i < 16; i++) {
+                    const d = document.createElement('div');
+                    d.className = 'dust';
+                    const size = 3 + Math.random() * 5;
+                    d.style.width = size + 'px';
+                    d.style.height = size + 'px';
+                    d.style.left = Math.random() * 100 + '%';
+                    d.style.animationDuration = (7 + Math.random() * 8) + 's';
+                    d.style.animationDelay = (Math.random() * 6) + 's';
+                    layer.appendChild(d);
+                }
+            });
+        }
+
+        buildDec2005Calendar();
+        buildConfetti();
+        buildAmbientDust();
+    </script>
+</body>
+</html>
